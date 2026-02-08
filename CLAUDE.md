@@ -1,83 +1,31 @@
-# CLAUDE.md
+# microCT Image Processing Project
 
-This file provides guidance for AI assistants working with this repository.
+## 系統環境
+- 硬體: MacBook Pro, Apple Silicon M3 Pro, 18GB Unified Memory
+- 軟體: MATLAB R2025b
+- 限制: CPU ONLY（無 CUDA/GPU 加速），記憶體上限 18GB
 
-## Repository Overview
+## 專案概述
+Micro-CT 影像處理程式集，分析小鼠腫瘤體積和 CT 掃描資料。
+解析度 35μm，輸入格式 8-bit BMP 或 16-bit TIFF。
+單一 slice: 1000x1000 至 4000x4000，Z-stack 深度可變。
 
-- **Repository**: kevinccc5269-cpu/test
-- **Status**: New/empty repository — no application code, build system, or dependencies have been added yet.
+## 程式碼規範
+- 所有註解使用繁體中文
+- 技術名詞保持英文（Voxel, ROI, MPR, Threshold 等）
+- 與使用者溝通使用繁體中文
+- 任何操作前估算 RAM 用量，安全上限 12GB
+- 超過 12GB 必須用 Block Processing 或 Chunking
+- 禁止一次載入整個 Z-stack
+- 迴圈優先用 parfor
+- 大型 TIFF 用 Tiff library 而非 imread
+- 每個迴圈必須有進度顯示（waitbar 或 fprintf）
+- 穩定性優先，只做最小必要修改
+- 修改前先說明改動範圍，等我確認才動手
+- 不要用 GPU 相關函式（gpuArray, gather 等）
 
-## Development Setup
-
-No build tools, package managers, or dependencies are configured. When a project is bootstrapped, update this section with:
-
-- Language and runtime version requirements
-- How to install dependencies
-- How to build the project
-- Environment variables or secrets needed
-
-## Common Commands
-
-_No commands available yet. Populate this section as tooling is added._
-
-```shell
-# Example placeholders — replace once the project has a build system:
-# Install dependencies:  npm install / pip install -r requirements.txt / cargo build
-# Run the project:       npm start / python main.py / cargo run
-# Run tests:             npm test / pytest / cargo test
-# Lint/format:           npm run lint / ruff check . / cargo clippy
-```
-
-## Project Structure
-
-```
-/home/user/test/
-└── CLAUDE.md          # This file — AI assistant guidance
-```
-
-Update this tree as directories and files are added.
-
-## Code Conventions
-
-_No conventions established yet. Document the following as the project takes shape:_
-
-- Naming conventions (files, variables, functions, classes)
-- Code formatting rules and tools
-- Import ordering
-- Error handling patterns
-- Logging practices
-
-## Testing
-
-_No test framework configured. When tests are added, document:_
-
-- Test framework and runner
-- How to run the full suite vs. individual tests
-- Test file naming and location conventions
-- Mocking/stubbing patterns
-
-## CI/CD
-
-_No CI/CD pipelines configured. When added, document:_
-
-- Pipeline triggers and stages
-- Required checks before merge
-- Deployment process
-
-## Architecture Notes
-
-_No architecture decisions documented yet. Use this section to capture:_
-
-- High-level system design
-- Key design patterns in use
-- Important data flows
-- External service integrations
-
-## Guidelines for AI Assistants
-
-1. **Read before writing** — Always read existing files before proposing changes.
-2. **Minimal changes** — Only modify what is necessary to fulfill the request. Avoid unnecessary refactoring.
-3. **Follow existing patterns** — Match the style and conventions already present in the codebase.
-4. **Run checks** — After making changes, run linters, formatters, and tests if available.
-5. **Security** — Never commit secrets, credentials, or API keys. Check for `.env` files before staging.
-6. **Commit discipline** — Write clear, descriptive commit messages. Commit related changes together.
+## 工作流程
+每次修改遵守三階段：
+1. Phase 1: 提出架構、估算記憶體和執行時間，等我確認
+2. Phase 2: 確認後才寫程式碼，繁中註解
+3. Phase 3: 提供測試建議
